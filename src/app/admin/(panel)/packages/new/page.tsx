@@ -53,8 +53,8 @@ export default function NewPackagePage() {
 
         <fieldset className="grid gap-4 sm:grid-cols-2">
           <legend className="mb-2 text-sm font-semibold text-slate-500">Shipment</legend>
-          <Field name="origin" label="Origin city" required placeholder="Lagos" />
-          <Field name="destination" label="Destination city" required placeholder="Abuja" />
+          <Field name="origin" label="Origin city" required placeholder="London" />
+          <Field name="destination" label="Destination city" required placeholder="New York" />
           <Field name="weightKg" label="Weight (kg)" type="number" step="0.01" min="0" />
           <Field name="estimatedDelivery" label="Estimated delivery" type="date" />
           <div className="sm:col-span-2">

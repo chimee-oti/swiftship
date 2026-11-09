@@ -1,10 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -20,8 +18,8 @@ export default function LoginPage() {
     });
     setLoading(false);
     if (res.ok) {
-      router.replace("/admin");
-      router.refresh();
+      // Full navigation so no pre-login cached redirect is reused
+      window.location.assign("/admin");
     } else {
       const body = await res.json().catch(() => ({}));
       setError(body.error ?? "Login failed");

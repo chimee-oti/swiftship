@@ -2,9 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-feature-settings: "ss01", "tnum" 0;
+  }
+  :focus-visible {
+    outline: 3px solid theme("colors.signal.DEFAULT");
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Archivo's width axis does the heavy lifting for personality */
+  .wide {
+    font-stretch: 125%;
+  }
+  .semiwide {
+    font-stretch: 112%;
+  }
+  .narrow {
+    font-stretch: 78%;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Brand stripe: yellow with two black bands, like cargo hazard tape */
+  .livery {
+    background:
+      linear-gradient(
+        to bottom,
+        theme("colors.signal.DEFAULT") 0 30%,
+        theme("colors.ink.DEFAULT") 30% 42%,
+        theme("colors.signal.DEFAULT") 42% 58%,
+        theme("colors.ink.DEFAULT") 58% 70%,
+        theme("colors.signal.DEFAULT") 70% 100%
+      );
+  }
+  /* Tear-off perforation on the shipping label */
+  .perforation {
+    background-image: radial-gradient(circle, theme("colors.paper") 4px, transparent 4.5px);
+    background-size: 16px 12px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+}
+
 @layer components {
+  /* ── Public site ───────────────────────────── */
+  .btn-go {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-signal px-5 py-3 text-[15px] font-bold text-ink transition-colors hover:bg-signal-deep disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-[15px] font-bold text-white transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-line {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-ink px-5 py-[10px] text-[15px] font-bold text-ink transition-colors hover:bg-ink hover:text-white;
+  }
+  .link {
+    @apply font-semibold text-ink underline decoration-signal decoration-[3px] underline-offset-4 hover:decoration-ink;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .field {
+    @apply w-full rounded-md border-2 border-line bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-red-600;
+  }
+  .field-error {
+    @apply mt-1 text-sm font-medium text-red-700;
+  }
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .h-display {
+    @apply wide text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.02em] sm:text-6xl;
+  }
+  .h-section {
+    @apply semiwide text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-4xl;
+  }
+
+  /* ── Admin panel ───────────────────────────── */
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-ink focus:outline-none focus:ring-2 focus:ring-signal-pale;
   }
   .label {
     @apply mb-1 block text-sm font-medium text-slate-700;
@@ -24,4 +108,33 @@
   .card {
     @apply rounded-xl border border-slate-200 bg-white shadow-sm;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The one orchestrated moment: the label lands on the page */
+@keyframes label-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) rotate(-7deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+.label-drop {
+  animation: label-drop 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms both;
 }

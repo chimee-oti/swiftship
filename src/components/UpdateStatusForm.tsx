@@ -58,7 +58,7 @@ export default function UpdateStatusForm({
       </div>
       <div>
         <label className="label" htmlFor="location">Current location</label>
-        <input id="location" name="location" maxLength={120} placeholder="e.g. Ikeja sorting hub" className="input" />
+        <input id="location" name="location" maxLength={120} placeholder="e.g. Frankfurt hub" className="input" />
       </div>
       <div className="sm:col-span-2">
         <label className="label" htmlFor="note">Note (shown to customer)</label>

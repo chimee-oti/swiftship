@@ -4,11 +4,21 @@ A Next.js 15 app with a public tracking page and an admin panel for creating and
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind · Drizzle ORM · PostgreSQL · JWT session cookies
 
+## Edit your business details first
+
+Phone, WhatsApp, email, address, opening hours, services and the cities on the route map all live in
+**`src/lib/site.ts`**. Change them there and every page updates. Also rewrite the story on the About page
+(`src/app/(site)/about/page.tsx`) and have the Privacy page checked before launch.
+
 ## What's in it
 
 | Page | What it does |
 |---|---|
-| `/` | Home page with a tracking number search box |
+| `/` | Home page: shipping-label tracker, services, how it works, coverage |
+| `/services` | Each service in detail, plus items you can't send |
+| `/pricing` | How pricing works and a quote request form |
+| `/about`, `/faq`, `/contact`, `/privacy` | Company pages and contact form |
+| `/admin/inquiries` | Inbox for quote requests and contact messages |
 | `/track/SS-XXXXXXXXXX` | Public status, progress bar and timeline |
 | `/admin/login` | Admin sign in |
 | `/admin` | Package list with search, status filter, counts and pagination |
@@ -18,6 +28,8 @@ A Next.js 15 app with a public tracking page and an admin panel for creating and
 | API | Auth |
 |---|---|
 | `GET /api/track/:code` | Public (rate-limited, sensitive fields stripped) |
+| `POST /api/inquiries` | Public (rate-limited 5 per 10 min, honeypot spam trap) |
+| `PATCH /api/admin/inquiries/:id` | Admin |
 | `POST /api/admin/login` · `POST /api/admin/logout` | n/a |
 | `GET/POST /api/admin/packages` | Admin |
 | `GET/PATCH/DELETE /api/admin/packages/:id` | Admin |

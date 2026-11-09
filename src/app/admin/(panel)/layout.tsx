@@ -17,6 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <span className="font-semibold">Admin</span>
             <Link href="/admin" className="text-brand-100 hover:text-white">Packages</Link>
             <Link href="/admin/packages/new" className="text-brand-100 hover:text-white">New package</Link>
+            <Link href="/admin/inquiries" className="text-brand-100 hover:text-white">Inbox</Link>
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden text-brand-100 sm:inline">{admin.email}</span>

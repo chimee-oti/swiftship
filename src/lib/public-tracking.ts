@@ -34,7 +34,7 @@ export async function getPublicTracking(raw: string) {
   return { ...pkg, receiverName: maskName(pkg.receiverName) };
 }
 
-// "Chinedu Okafor" -> "Chinedu O."
+// "Maria Hernandez" -> "Maria H."
 function maskName(name: string) {
   const [first, ...rest] = name.trim().split(/\s+/);
   const last = rest.at(-1);

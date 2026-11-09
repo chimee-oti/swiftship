@@ -1,4 +1,4 @@
-import { pgTable, pgEnum, text, uuid, timestamp, real, index } from "drizzle-orm/pg-core";
+import { pgTable, pgEnum, text, uuid, timestamp, real, index, boolean } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { STATUSES } from "@/lib/status";
 
@@ -51,6 +51,29 @@ export const admins = pgTable("admins", {
   name: text("name"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const inquiryKind = pgEnum("inquiry_kind", ["QUOTE", "CONTACT"]);
+
+/** Quote requests and contact-form messages from the public site. */
+export const inquiries = pgTable(
+  "inquiries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    kind: inquiryKind("kind").notNull(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    origin: text("origin"),
+    destination: text("destination"),
+    weightKg: real("weight_kg"),
+    service: text("service"),
+    message: text("message"),
+    handled: boolean("handled").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("inquiries_created_idx").on(t.createdAt)],
+);
+export type Inquiry = typeof inquiries.$inferSelect;
 
 export const packagesRelations = relations(packages, ({ many }) => ({ events: many(packageEvents) }));
 export const eventsRelations = relations(packageEvents, ({ one }) => ({

@@ -27,6 +27,37 @@ export const createPackageSchema = z.object({
   estimatedDelivery: z.coerce.date().optional(),
 });
 
+const phone = z
+  .string()
+  .trim()
+  .max(30)
+  .regex(/^[+0-9 ()-]*$/, "Use digits only")
+  .optional()
+  .transform((v) => (v ? v : undefined));
+
+export const inquirySchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("QUOTE"),
+    name: z.string().trim().min(1, "Enter your name").max(120),
+    email: z.string().trim().toLowerCase().email("Enter a valid email").max(200),
+    phone,
+    origin: z.string().trim().min(1, "Enter a pickup city").max(120),
+    destination: z.string().trim().min(1, "Enter a delivery city").max(120),
+    weightKg: z.coerce.number().positive("Enter a weight above 0").max(1000).optional(),
+    service: optStr(60),
+    message: optStr(1000),
+    website: z.string().max(0).optional(), // honeypot: real users leave this empty
+  }),
+  z.object({
+    kind: z.literal("CONTACT"),
+    name: z.string().trim().min(1, "Enter your name").max(120),
+    email: z.string().trim().toLowerCase().email("Enter a valid email").max(200),
+    phone,
+    message: z.string().trim().min(5, "Write a short message").max(2000),
+    website: z.string().max(0).optional(),
+  }),
+]);
+
 export const updatePackageSchema = z.object({
   status: z.enum(STATUSES),
   location: optStr(120),
