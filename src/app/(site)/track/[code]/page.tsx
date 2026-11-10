@@ -66,6 +66,19 @@ export default async function TrackPage({ params }: { params: Promise<{ code: st
               />
             </dl>
 
+            {/* Shipment details */}
+            <dl className="grid gap-x-6 gap-y-4 border-b-2 border-dashed border-line px-6 py-5 sm:grid-cols-3 sm:px-8">
+              <Detail label="Sender" value={data.senderName} />
+              <Detail label="Receiver" value={data.receiverName} />
+              <Detail label="Weight" value={data.weightKg != null ? `${data.weightKg} kg` : "Not given"} />
+              {data.description && (
+                <div className="sm:col-span-3">
+                  <dt className="text-xs font-semibold text-ink-mute">Description</dt>
+                  <dd className="mt-1 whitespace-pre-line text-[16px] text-ink">{data.description}</dd>
+                </div>
+              )}
+            </dl>
+
             {/* History */}
             <section className="px-6 py-8 sm:px-8" aria-labelledby="history">
               <h2 id="history" className="semiwide text-xl font-extrabold">History</h2>
@@ -96,7 +109,7 @@ export default async function TrackPage({ params }: { params: Promise<{ code: st
 
             <footer className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-line px-6 py-4 sm:px-8">
               <Barcode value={data.trackingNumber} className="h-8 w-36 text-ink" />
-              <p className="text-right text-sm text-ink-mute">For {data.receiverName}<br />Updated {formatDateTime(data.updatedAt)}</p>
+              <p className="text-right text-sm text-ink-mute">Updated {formatDateTime(data.updatedAt)}</p>
             </footer>
           </article>
         )}
@@ -116,6 +129,15 @@ const CELL_BORDERS = [
   "border-r-2",
   "",
 ];
+
+function Detail({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-xs font-semibold text-ink-mute">{label}</dt>
+      <dd className="semiwide mt-1 font-bold">{value}</dd>
+    </div>
+  );
+}
 
 function Cell({ i, label, value, mono }: { i: number; label: string; value: string; mono?: boolean }) {
   return (
