@@ -22,14 +22,12 @@ export default function ContactPage() {
           </div>
 
           <dl className="divide-y divide-line border-y border-line text-[16px]">
-            <div className="grid grid-cols-[110px_1fr] gap-4 py-4">
-              <dt className="font-semibold text-ink-mute">Email</dt>
-              <dd><a className="link" href={`mailto:${site.email}`}>{site.email}</a></dd>
-            </div>
-            <div className="grid grid-cols-[110px_1fr] gap-4 py-4">
-              <dt className="font-semibold text-ink-mute">Office</dt>
-              <dd>{site.address}</dd>
-            </div>
+            {site.address && (
+              <div className="grid grid-cols-[110px_1fr] gap-4 py-4">
+                <dt className="font-semibold text-ink-mute">Office</dt>
+                <dd>{site.address}</dd>
+              </div>
+            )}
             <div className="grid grid-cols-[110px_1fr] gap-4 py-4">
               <dt className="font-semibold text-ink-mute">Hours</dt>
               <dd className="space-y-1">

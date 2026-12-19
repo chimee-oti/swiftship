@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/site/PageIntro";
 import { QuoteForm } from "@/components/site/forms";
+import WeightCalculator from "@/components/site/WeightCalculator";
 import { site, services } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Pricing and quotes" };
@@ -41,6 +42,17 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           <h2 className="semiwide text-2xl font-extrabold">Request a quote</h2>
           <p className="mb-7 mt-1.5 text-[15px] text-ink-soft">We usually reply within a couple of working hours.</p>
           <QuoteForm defaultService={defaultService} />
+        </div>
+      </section>
+
+      <section className="bg-ink text-white" aria-labelledby="calc-title">
+        <div className="container-site py-16 sm:py-20">
+          <h2 id="calc-title" className="h-section">Work out your chargeable weight</h2>
+          <p className="mb-10 mt-3 max-w-prose text-lg text-white/75">
+            Big, light boxes take up space on the plane, so we charge for whichever is higher: the actual weight or the
+            volumetric weight.
+          </p>
+          <WeightCalculator />
         </div>
       </section>
     </>

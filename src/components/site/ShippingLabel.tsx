@@ -17,7 +17,7 @@ export default function ShippingLabel() {
     e.preventDefault();
     const clean = code.trim().toUpperCase().replace(/\s+/g, "");
     if (!clean) {
-      setError("Enter the tracking number from your receipt or confirmation email.");
+      setError("Enter the tracking number from your receipt.");
       return;
     }
     setError("");
@@ -69,7 +69,7 @@ export default function ShippingLabel() {
         {error ? (
           <p id="tracking-error" className="mt-2 text-sm font-medium text-red-700">{error}</p>
         ) : (
-          <p id="tracking-hint" className="mt-2 text-sm text-ink-mute">It&apos;s on your receipt and in your confirmation email.</p>
+          <p id="tracking-hint" className="mt-2 text-sm text-ink-mute">It&apos;s on your receipt and in the message we sent you.</p>
         )}
       </div>
 

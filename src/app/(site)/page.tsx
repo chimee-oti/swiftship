@@ -110,7 +110,7 @@ export default function HomePage() {
             We prepare the customs paperwork and tell you upfront if duties or taxes may apply.
           </Promise>
           <Promise title="A real person replies">
-            WhatsApp or email us and talk to someone who can look up your parcel.
+            Message us on WhatsApp and talk to someone who can look up your parcel.
           </Promise>
         </dl>
       </section>

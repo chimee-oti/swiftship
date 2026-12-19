@@ -29,9 +29,12 @@ export default function SiteFooter() {
         </FooterCol>
 
         <FooterCol title="Talk to us">
-          <li><a className="hover:text-signal" href={site.phoneHref}>{site.phone}</a></li>
-          <li><a className="hover:text-signal" href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li className="text-white/70">{site.address}</li>
+          <li>
+            <a className="hover:text-signal" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              WhatsApp {site.phone}
+            </a>
+          </li>
+          {site.address && <li className="text-white/70">{site.address}</li>}
           {site.hours.map((h) => (
             <li key={h.days} className="text-white/70">
               {h.days}: <span className="text-white">{h.time}</span>

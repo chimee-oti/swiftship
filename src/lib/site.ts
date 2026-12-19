@@ -12,8 +12,8 @@ export const site = {
   phone: "+1 443 613 5893",
   phoneHref: "https://wa.me/14436135893",
   whatsapp: "https://wa.me/14436135893",
-  email: "hello@example.com",
-  address: "Your office address",
+  // Leave address empty ("") to hide it. Add one like "12 Example Street, City" to show it.
+  address: "",
   hoursNote: "All times are local to our support office.",
   hours: [
     { days: "Monday to Friday", time: "8am – 8pm" },

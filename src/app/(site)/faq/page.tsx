@@ -10,7 +10,7 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     q: "Where do I find my tracking number?",
     a: (
       <>
-        It&apos;s on your receipt and in the email we send when your parcel is picked up. It starts with SS-, for example
+        It&apos;s on your receipt and in the message we send when your parcel is picked up. It starts with SS-, for example
         SS-7KQ4M9X2TD. Enter it on the <Link className="link" href="/#track">home page</Link>.
       </>
     ),

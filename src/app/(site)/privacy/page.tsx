@@ -26,8 +26,9 @@ export default function PrivacyPage() {
             Delivery records are kept for as long as we need them for operations, disputes and legal obligations.
           </Block>
           <Block title="Your choices">
-            You can ask us what we hold about you, or ask us to correct or delete it, by emailing{" "}
-            <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
+            You can ask us what we hold about you, or ask us to correct or delete it, by messaging us on{" "}
+            <a className="link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a> or through
+            the <a className="link" href="/contact">contact form</a>.
           </Block>
         </div>
       </section>

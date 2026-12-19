@@ -5,6 +5,7 @@ import { PROGRESS_STEPS, STATUS_LABEL, progressIndex, type Status } from "@/lib/
 import { formatDate, formatDateTime } from "@/lib/format";
 import Barcode from "@/components/site/Barcode";
 import TrackForm from "@/components/TrackForm";
+import ShareTracking from "@/components/site/ShareTracking";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ export default async function TrackPage({ params }: { params: Promise<{ code: st
           <div className="rounded-lg border-[3px] border-ink bg-white p-8 sm:p-10">
             <h1 className="semiwide text-2xl font-extrabold">No parcel with that number</h1>
             <p className="mt-3 max-w-prose text-[17px] leading-relaxed text-ink-soft">
-              Check it against your receipt or confirmation email. Tracking numbers start with <strong className="text-ink">SS-</strong>{" "}
+              Check it against your receipt or the message we sent you. Tracking numbers start with <strong className="text-ink">SS-</strong>{" "}
               followed by 10 letters and numbers. Still stuck? WhatsApp us on{" "}
               <a className="link" href={site.phoneHref}>{site.phone}</a>.
             </p>
@@ -108,8 +109,11 @@ export default async function TrackPage({ params }: { params: Promise<{ code: st
             </section>
 
             <footer className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-line px-6 py-4 sm:px-8">
-              <Barcode value={data.trackingNumber} className="h-8 w-36 text-ink" />
-              <p className="text-right text-sm text-ink-mute">Updated {formatDateTime(data.updatedAt)}</p>
+              <div className="flex items-center gap-4">
+                <Barcode value={data.trackingNumber} className="h-8 w-36 text-ink" />
+                <p className="text-sm text-ink-mute">Updated {formatDateTime(data.updatedAt)}</p>
+              </div>
+              <ShareTracking trackingNumber={data.trackingNumber} />
             </footer>
           </article>
         )}
